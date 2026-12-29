@@ -1,5 +1,4 @@
-  <script>
-    (function () {
+(function () {
       "use strict";
 
       const $ = (id) => document.getElementById(id);
@@ -1597,4 +1596,3 @@
         enterExistingBtn.addEventListener("click", () => enterWithMode("existing"));
       })();
     })();
-  </script>
