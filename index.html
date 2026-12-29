@@ -1,0 +1,758 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.I.N.G - Probing Intake &amp; Network Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TELCO PING SPLASH / LANDING PAGE -->
+  <div id="pingSplash" class="ping-splash" role="dialog" aria-label="P.I.N.G Welcome Screen">
+    <div class="ping-grid-overlay" aria-hidden="true"></div>
+    <div class="ping-hero-logo">
+      <svg viewBox="0 0 148 48" class="ping-trace-svg" aria-label="P.I.N.G 4-Dot Ping Logo">
+        <line x1="18" y1="24" x2="122" y2="24" stroke="rgba(251,146,60,0.45)" stroke-width="1.5" class="trace-line"></line>
+        <circle cx="18" cy="24" r="4.5" fill="#fb923c" class="hop-dot d1"></circle>
+        <circle cx="42" cy="24" r="4.5" fill="#fb923c" class="hop-dot d2"></circle>
+        <circle cx="66" cy="24" r="4.5" fill="#f97316" class="hop-dot d3"></circle>
+        <circle cx="90" cy="24" r="5" fill="#f97316" class="hop-dot d4"></circle>
+        <circle cx="122" cy="24" r="7" fill="none" stroke="#22c55e" stroke-width="2" class="end-pulse"></circle>
+        <circle cx="122" cy="24" r="7" fill="none" stroke="#4ade80" stroke-width="1.5" class="end-pulse delay"></circle>
+        <circle cx="122" cy="24" r="5.5" fill="#22c55e"></circle>
+      </svg>
+      <div class="ping-cli-wordmark">
+        <span class="ping-cli-prompt">&gt;</span>
+        <span class="ping-cli-text">PING</span>
+        <span class="ping-cli-cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="ping-subtitle">Probing Intake &amp; Network Guide</p>
+    <div class="ping-console" id="pingConsole">PING network-guide.local... initializing</div>
+    <div class="ping-btn-group">
+      <button type="button" class="ping-start-btn" id="enterPingNewBtn">New Issue Intake →</button>
+      <button type="button" class="ping-start-btn secondary" id="enterPingExistingBtn">Existing Ticket Follow-Up →</button>
+    </div>
+  </div>
+
+  <div class="disclaimer-bar">
+    DISCLAIMER: THIS TOOL IS UNDER DEVELOPMENT, INTENDED FOR PERSONAL USE ONLY, AND NOT FOR OFFICIAL COMPANY USE.
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <button type="button" class="theme-btn" id="homeBtn" aria-label="Return to Landing Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 6 15 12 9 18"></polyline>
+          </svg>
+          <span>Home</span>
+        </button>
+        <h1>P.I.N.G — Probing Intake &amp; Network Guide</h1>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: 5-SLIDE WIZARD -->
+    <div class="wizard-col">
+      <div class="stepper-card">
+        <div class="stepper-meta">
+          <strong id="stepperLabel">Slide 1 of 5 — Caller &amp; Authorization</strong>
+          <span id="stepperProgressText">Step 1 / 5</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-pills" id="stepPills">
+          <button type="button" class="step-pill active" data-slide="0"><span class="sp-num">1</span><span>Caller &amp; Authentication</span></button>
+          <button type="button" class="step-pill" data-slide="1"><span class="sp-num">2</span><span>Service &amp; Probing</span></button>
+          <button type="button" class="step-pill" data-slide="2"><span class="sp-num">3</span><span>Layer 1</span></button>
+          <button type="button" class="step-pill" data-slide="3"><span class="sp-num">4</span><span>Access &amp; Auth</span></button>
+          <button type="button" class="step-pill" data-slide="4"><span class="sp-num">5</span><span>Next Steps</span></button>
+        </div>
+        <div class="step-pills hidden" id="exStepPills" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <button type="button" class="step-pill active" data-ex-slide="0"><span class="sp-num">1</span><span>Caller &amp; Ticket</span></button>
+          <button type="button" class="step-pill" data-ex-slide="1"><span class="sp-num">2</span><span>Tests &amp; Samples</span></button>
+          <button type="button" class="step-pill" data-ex-slide="2"><span class="sp-num">3</span><span>Status &amp; Next Steps</span></button>
+        </div>
+      </div>
+
+      <form id="nocForm" class="slide-card" autocomplete="off" data-eh="_eh0">
+
+        <!-- ==================== SLIDE 1: CALLER & AUTHORIZATION ==================== -->
+        <section class="slide active" data-slide="0">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="slide-badge" id="slide1Badge">1</span>
+              <div>
+                <h2 class="slide-title" id="slide1Title">Caller &amp; Authentication</h2>
+                <span class="slide-sub" id="slide1Sub">Verify caller identity and account authorization</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div id="callerFieldsWrap" class="grid-2">
+              <div class="field">
+                <label for="callerName">Caller Name</label>
+                <input type="text" id="callerName" placeholder="First &amp; last name" inputmode="text" autocomplete="off" maxlength="100">
+                <span id="callerNameError" class="field-error" role="status"></span>
+              </div>
+              <div class="field">
+                <label for="authorizedUserToggle">Authorized User?</label>
+                <div class="toggle-row">
+                  <label class="toggle-switch" title="Toggle Authorized User (Yes / No)">
+                    <input type="checkbox" id="authorizedUserToggle">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span id="authorizedUserLabel" class="toggle-status-label no">No</span>
+                  <input type="hidden" id="authorizedUser" value="No">
+                </div>
+              </div>
+              <div class="field">
+                <label for="callbackNumber">Callback Number</label>
+                <input type="tel" id="callbackNumber" placeholder="e.g., 5551234567" inputmode="numeric" maxlength="15" autocomplete="off">
+                <span id="callbackNumberError" class="field-error" role="status"></span>
+              </div>
+              <div class="field">
+                <label for="emailAddress">Email for Update</label>
+                <input type="email" id="emailAddress" placeholder="name@company.com" autocomplete="off" maxlength="160">
+                <span id="emailAddressError" class="field-error" role="status"></span>
+              </div>
+              <div class="field full">
+                <label for="accountName">Account Number / Company Name</label>
+                <input type="text" id="accountName" placeholder="Company name" maxlength="120">
+                <span id="accountNameError" class="field-error" role="status"></span>
+              </div>
+              <div class="field full">
+                <label for="siteAddress">Site Address / City, State, ZIP</label>
+                <input type="text" id="siteAddress" placeholder="e.g., 123 Main St, Seattle, WA 98101" maxlength="200">
+                <span id="siteAddressError" class="field-error" role="status"></span>
+              </div>
+            </div>
+
+            <!-- EXISTING TICKET FOLLOW-UP PANEL (shown when mode = existing) -->
+            <div id="existingTicketWrap" class="hidden" style="margin-top:14px;">
+              <!-- Existing Slide 1: Ticket Details -->
+              <div class="ex-slide" data-ex-slide="0">
+                <div class="stage-box">
+                  <span class="stage-tag">Existing Ticket Follow-Up</span>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="existingTicketNum">Ticket / Case Number</label>
+                      <input type="text" id="existingTicketNum" placeholder="e.g., T1123456" maxlength="40">
+                      <span id="existingTicketNumError" class="field-error" role="status"></span>
+                    </div>
+                    <div class="field">
+                      <label for="existingVendorRef">Carrier / Vendor Ref # <span class="hint">(optional)</span></label>
+                      <input type="text" id="existingVendorRef" placeholder="e.g., Carrier ticket #" maxlength="60">
+                      <span id="existingVendorRefError" class="field-error" role="status"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Existing Slide 2: Tests & Call Examples -->
+              <div class="ex-slide hidden" data-ex-slide="1">
+                <div class="stage-box">
+                  <span class="stage-tag">Tests &amp; Call Samples</span>
+                  <div class="grid-2">
+                    <div class="field full">
+                      <label for="existingIssueType">Issue Type <span class="hint">(optional)</span></label>
+                      <select id="existingIssueType">
+                        <option value="">— Select —</option>
+                        <option value="Voice">Voice</option>
+                        <option value="Data">Data</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Voice / Data">Voice / Data</option>
+                        <option value="DNS / Email">DNS / Email</option>
+                        <option value="Legacy (DS1/DS3)">Legacy (DS1/DS3)</option>
+                        <option value="Managed Services">Managed Services</option>
+                      </select>
+                    </div>
+                    <div class="field full">
+                      <label for="existingTestNotes">Test Output / Findings <span class="hint">(optional)</span></label>
+                      <textarea id="existingTestNotes" rows="3" maxlength="2000" placeholder="e.g., Ping 0% loss, ARP resolved, Traceroute stops at hop 4, Gi0/1 up/down with CRC errors..."></textarea>
+                      <span id="existingTestNotesError" class="field-error" role="status"></span>
+                    </div>
+                    <div class="field full">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                        <label style="margin:0;">New Call Examples <span class="hint">(Bad / Good sample)</span></label>
+                        <button type="button" class="btn btn-primary btn-sm" id="addExCallBtn">+ Add Call Example</button>
+                      </div>
+                      <div id="exCallExamplesContainer"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Existing Slide 3: Status & Next Steps -->
+              <div class="ex-slide hidden" data-ex-slide="2">
+                <div class="stage-box">
+                  <span class="stage-tag">Status &amp; Next Steps</span>
+                  <div class="grid-2">
+                    <div class="field full">
+                      <label for="existingStatus">Current Status / Update Provided</label>
+                      <textarea id="existingStatus" rows="3" maxlength="1500" placeholder="e.g., Waiting on carrier RFO, tech en route, monitoring circuit..."></textarea>
+                      <span id="existingStatusError" class="field-error" role="status"></span>
+                    </div>
+                    <div class="field">
+                      <label for="existingVendorRef">Carrier / Vendor Ref # <span class="hint">(optional)</span></label>
+                      <input type="text" id="existingVendorRef" placeholder="e.g., Carrier ticket #">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Existing Slide 2: Tests & Call Examples -->
+              <div class="ex-slide hidden" data-ex-slide="1">
+                <div class="stage-box">
+                  <span class="stage-tag">Tests &amp; Call Samples</span>
+                  <div class="grid-2">
+                    <div class="field full">
+                      <label for="existingIssueType">Issue Type <span class="hint">(optional)</span></label>
+                      <select id="existingIssueType">
+                        <option value="">— Select —</option>
+                        <option value="Voice">Voice</option>
+                        <option value="Data">Data</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Voice / Data">Voice / Data</option>
+                        <option value="DNS / Email">DNS / Email</option>
+                        <option value="Legacy (DS1/DS3)">Legacy (DS1/DS3)</option>
+                        <option value="Managed Services">Managed Services</option>
+                      </select>
+                    </div>
+                    <div class="field full">
+                      <label for="existingTestNotes">Test Output / Findings <span class="hint">(optional)</span></label>
+                      <textarea id="existingTestNotes" rows="3" placeholder="e.g., Ping 0% loss, ARP resolved, Traceroute stops at hop 4, Gi0/1 up/down with CRC errors..."></textarea>
+                    </div>
+                    <div class="field full">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                        <label style="margin:0;">New Call Examples <span class="hint">(Bad / Good sample)</span></label>
+                        <button type="button" class="btn btn-primary btn-sm" id="addExCallBtn">+ Add Call Example</button>
+                      </div>
+                      <div id="exCallExamplesContainer"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Existing Slide 3: Status & Next Steps -->
+              <div class="ex-slide hidden" data-ex-slide="2">
+                <div class="stage-box">
+                  <span class="stage-tag">Status &amp; Next Steps</span>
+                  <div class="grid-2">
+                    <div class="field full">
+                      <label for="existingStatus">Current Status / Update Provided</label>
+                      <textarea id="existingStatus" rows="3" placeholder="e.g., Waiting on carrier RFO, tech en route, monitoring circuit..."></textarea>
+                    </div>
+                    <div class="field full">
+                      <label for="existingNextAction">Next Action</label>
+                      <select id="existingNextAction">
+                        <option value="">— Select —</option>
+                        <option value="No Change — Continue Monitoring">No Change — Continue Monitoring</option>
+                        <option value="Escalate to Tier 2 / Duty Manager">Escalate to Tier 2 / Duty Manager</option>
+                        <option value="Update &amp; Re-assign">Update &amp; Re-assign</option>
+                        <option value="Confirm Resolution / Close">Confirm Resolution / Close</option>
+                        <option value="Pending Customer Callback">Pending Customer Callback</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="unauthNotice" class="callout warning hidden" style="margin-top:12px;margin-bottom:0;">
+              Caller is not marked as an Authorized User. Dispatch charge acceptance and call forwarding actions will remain hidden until authorization is confirmed.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: SERVICE, ISSUE DETAILS & PROBING ==================== -->
+        <section class="slide" data-slide="1">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="slide-badge">2</span>
+              <div>
+                <h2 class="slide-title">Service, Issue Details &amp; Probing</h2>
+                <span class="slide-sub">Search product/issue, enter Circuit ID (CID), and capture probing details</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="stage-box">
+              <span class="stage-tag">Quick Search</span>
+              <div class="field">
+                <input type="search" id="flowSearch" maxlength="100" placeholder="Search product, sub-type, or symptom (e.g., BGP, SIP, dial tone, DS1, RingCentral)...">
+                <span class="hint" id="searchCount"></span>
+                <div class="chip-row" id="searchResults"></div>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <span class="stage-tag">Stage 1: Service &amp; Issue Details</span>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="productGroup">Product Group</label>
+                  <select id="productGroup">
+                    <option value="">— Select Product Group —</option>
+                    <option value="Internet">Internet (MPLS, BGP, OSPF)</option>
+                    <option value="Voice">Voice (POTS, SIP, UC/UCCV, MEL, Toll-Free)</option>
+                    <option value="DNS">DNS (Email, Domain)</option>
+                    <option value="Legacy">Legacy (DS1, DS3)</option>
+                    <option value="Managed Services">Managed Services (QoS, RingCentral, OOMA)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="productSubType">Product Sub-Type</label>
+                  <select id="productSubType">
+                    <option value="">— Select Sub-Type —</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="circuitId">Service ID / Circuit ID (CID)</label>
+                  <input type="text" id="circuitId" placeholder="e.g., UAKEFOP..., 360-545-XXXX, LS12545" maxlength="80">
+                  <span id="circuitIdError" class="field-error" role="status"></span>
+                </div>
+                <div class="field full">
+                  <label for="issueDesc">Reported Issue Summary</label>
+                  <textarea id="issueDesc" maxlength="1500" placeholder="Briefly describe what is not working..."></textarea>
+                  <span id="issueDescError" class="field-error" role="status"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="stage-tag" style="margin-bottom:0;">Expandable Probing Questions</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="toggleAllProbesBtn">Expand All</button>
+              </div>
+              <div id="probingContainer">
+                <p class="hint" style="margin:6px 0 0;">Select a Product Group above to load tailored probing questions.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: LAYER 1 & DIAGNOSTICS ==================== -->
+        <section class="slide" data-slide="2">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="slide-badge">3</span>
+              <div>
+                <h2 class="slide-title">Layer 1 &amp; Diagnostics</h2>
+                <span class="slide-sub">Separate power/cabling checks, interactive LEDs &amp; remote verification</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div id="dnsSkipNotice" class="callout hidden">
+              <strong>DNS Selected:</strong> Physical Layer 1 checks are typically not required for DNS (Email/Domain) issues. Complete Power Outage Check, Maintenance Check, or Alarms only if applicable.
+            </div>
+
+            <!-- ONSITE EQUIPMENT TYPE SELECTOR -->
+            <div class="stage-box" style="margin-bottom:12px;">
+              <span class="stage-tag">Onsite Equipment Type</span>
+              <div class="field">
+                <label>Select one or more onsite devices (each gets its own diagnostic card below):</label>
+                <div class="chip-row" style="margin-bottom:8px;">
+                  <button type="button" class="chip equip-chip" data-equip="AMN NID GT S">AMN NID GT S</button>
+                  <button type="button" class="chip equip-chip" data-equip="AMN NID TE">AMN NID TE</button>
+                  <button type="button" class="chip equip-chip" data-equip="Adtran 908">Adtran 908</button>
+                  <button type="button" class="chip equip-chip" data-equip="NetVanta 3000/4000 Series">NetVanta 3000/4000 Series</button>
+                  <button type="button" class="chip equip-chip" data-equip="Total Access 900/900e Series">Total Access 900/900e Series</button>
+                  <button type="button" class="chip equip-chip" data-equip="Cisco ME 3400">Cisco ME 3400</button>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="text" id="equipmentCustom" placeholder="Other equipment name (e.g., Cisco 2901, Cradlepoint)..." maxlength="80">
+                  <button type="button" class="btn btn-primary btn-sm" id="addCustomEquipBtn" style="white-space:nowrap;">+ Add</button>
+                </div>
+                <span id="equipmentCustomError" class="field-error" role="status"></span>
+                <div id="customEquipList" class="chip-row"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="powerOutageCheck">Power Outage Check <a href="https://poweroutage.us/" target="_blank" rel="noopener noreferrer" class="hint" style="color:var(--primary);text-decoration:underline;margin-left:4px;">Check PowerOutage.us ↗</a></label>
+                <select id="powerOutageCheck">
+                  <option value="">— Select —</option>
+                  <option value="No Active Power Outage">No Active Power Outage</option>
+                  <option value="Known Power Outage">Known Power Outage</option>
+                  <option value="Unable to Confirm">Unable to Confirm</option>
+                </select>
+                <div id="powerOutageLookupWrap" class="hidden" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <a id="powerOutageAddressLink" href="https://poweroutage.us/" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">Search Outage for Address ↗</a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copySiteAddressBtn">Copy Address</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="maintenanceCheck">Maintenance Check <span class="hint">(Check SMP for active/scheduled maintenance)</span></label>
+                <select id="maintenanceCheck">
+                  <option value="">— Select —</option>
+                  <option value="No Active / Scheduled Maintenance">No Active / Scheduled Maintenance</option>
+                  <option value="Scheduled Maintenance Found in SMP">Scheduled Maintenance Found in SMP</option>
+                  <option value="Emergency Maintenance Found in SMP">Emergency Maintenance Found in SMP</option>
+                  <option value="Unable to Confirm">Unable to Confirm</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="monitoringAlarms">Monitoring Alarms / Findings</label>
+                <input type="text" id="monitoringAlarms" placeholder="e.g., Interface down, BGP idle, LOS alarm, or no alarms observed" maxlength="400">
+                <span id="monitoringAlarmsError" class="field-error" role="status"></span>
+              </div>
+            </div>
+
+            <!-- PER-EQUIPMENT DIAGNOSTIC CARDS (auto-populated when equipment is selected/typed) -->
+            <div id="perEquipContainer" class="hidden"></div>
+
+            <!-- DEFAULT SINGLE-DEVICE FIELDS (shown when no specific equipment is selected) -->
+            <div id="defaultL1Wrap" style="margin-top:12px;">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="powerCheck">Power Check</label>
+                  <select id="powerCheck">
+                    <option value="">— Select —</option>
+                    <option value="Confirmed On &amp; Normal">Confirmed On &amp; Normal</option>
+                    <option value="No Power / Issue Found">No Power / Issue Found</option>
+                    <option value="Unable to Verify">Unable to Verify</option>
+                    <option value="N/A">N/A</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cablingCheck">Cabling Check</label>
+                  <select id="cablingCheck">
+                    <option value="">— Select —</option>
+                    <option value="Seated &amp; No Damage">Seated &amp; No Damage</option>
+                    <option value="Loose / Damaged / Issue Found">Loose / Damaged / Issue Found</option>
+                    <option value="Unable to Verify">Unable to Verify</option>
+                    <option value="N/A">N/A</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="remoteReachability">Remote Reachability Check</label>
+                  <select id="remoteReachability">
+                    <option value="">— Select —</option>
+                    <option value="Reachable">Reachable</option>
+                    <option value="Unreachable">Unreachable</option>
+                    <option value="Flapping / Intermittent">Flapping / Intermittent</option>
+                    <option value="N/A (Unmanaged)">N/A (Unmanaged)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="customerAccess">Customer Can Access Equipment?</label>
+                  <select id="customerAccess">
+                    <option value="">— Select —</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="accessOnlyWrap" class="hidden" style="margin-top:10px;">
+                <div class="led-container">
+                  <div class="led-header-row">
+                    <strong style="font-size:12px;color:var(--text-strong);">Interactive LED Status Lights</strong>
+                    <button type="button" class="btn btn-secondary btn-sm" id="clearLedsBtn">Clear LEDs</button>
+                  </div>
+                  <div id="ledGrid"></div>
+                </div>
+                <div class="field" style="margin-top:10px;">
+                  <label for="manualReboot">Manual Reboot / Power Cycle</label>
+                  <select id="manualReboot">
+                    <option value="">— Select —</option>
+                    <option value="Performed - Restored">Performed - Restored</option>
+                    <option value="Performed - No Change">Performed - No Change</option>
+                    <option value="Declined">Declined</option>
+                    <option value="Not Applicable">Not Applicable</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: ACCESS & AUTHORIZATION ACTIONS ==================== -->
+        <section class="slide" data-slide="3">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="slide-badge">4</span>
+              <div>
+                <h2 class="slide-title">Access &amp; Authorization Actions</h2>
+                <span class="slide-sub">Site access, intrusive testing, dispatch, call forwarding &amp; call samples</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="stage-box" style="margin-bottom:12px;">
+              <span class="stage-tag">Access &amp; Testing Authorization</span>
+              <div class="grid-2">
+                <div class="field full">
+                  <label for="slide4LocalContact">Is the caller the local contact?</label>
+                  <select id="slide4LocalContact">
+                    <option value="">— Select —</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="localContactNameWrap">
+                  <label for="localContactName">Local Contact Name</label>
+                  <input type="text" id="localContactName" placeholder="Full name of local contact" maxlength="100">
+                  <span id="localContactNameError" class="field-error" role="status"></span>
+                </div>
+                <div class="field hidden" id="localContactPhoneWrap">
+                  <label for="localContactPhone">Local Contact Number</label>
+                  <input type="tel" id="localContactPhone" placeholder="e.g., 5551234567" inputmode="numeric" maxlength="15">
+                  <span id="localContactPhoneError" class="field-error" role="status"></span>
+                </div>
+                <div class="field full">
+                  <label for="accessHoursDates">Access Hours &amp; Dates Available</label>
+                  <input type="text" id="accessHoursDates" placeholder="e.g., Mon–Fri 8:00 AM – 5:00 PM EST, available Dec 28–30" maxlength="200">
+                  <span id="accessHoursDatesError" class="field-error" role="status"></span>
+                </div>
+                <div class="field full">
+                  <label for="intrusiveAuth">Is intrusive testing authorized?</label>
+                  <select id="intrusiveAuth">
+                    <option value="">— Select —</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="intrusiveTimeWrap">
+                  <label for="intrusiveTime">Time for Intrusive Test</label>
+                  <input type="text" id="intrusiveTime" placeholder="e.g., 10:00 PM – 2:00 AM EST" maxlength="120">
+                  <span id="intrusiveTimeError" class="field-error" role="status"></span>
+                </div>
+                <div class="field hidden" id="intrusiveDaysWrap">
+                  <label for="intrusiveDays">Days for Intrusive Test</label>
+                  <input type="text" id="intrusiveDays" placeholder="e.g., Weekends, Tue/Thu nights" maxlength="120">
+                  <span id="intrusiveDaysError" class="field-error" role="status"></span>
+                </div>
+                <div class="field hidden" id="localContactPhoneWrap">
+                  <label for="localContactPhone">Local Contact Number</label>
+                  <input type="tel" id="localContactPhone" placeholder="(555) 123-4567">
+                </div>
+                <div class="field full">
+                  <label for="accessHoursDates">Access Hours &amp; Dates Available</label>
+                  <input type="text" id="accessHoursDates" placeholder="e.g., Mon–Fri 8:00 AM – 5:00 PM EST, available Dec 28–30">
+                </div>
+                <div class="field full">
+                  <label for="intrusiveAuth">Is intrusive testing authorized?</label>
+                  <select id="intrusiveAuth">
+                    <option value="">— Select —</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="intrusiveTimeWrap">
+                  <label for="intrusiveTime">Time for Intrusive Test</label>
+                  <input type="text" id="intrusiveTime" placeholder="e.g., 10:00 PM – 2:00 AM EST">
+                </div>
+                <div class="field hidden" id="intrusiveDaysWrap">
+                  <label for="intrusiveDays">Days for Intrusive Test</label>
+                  <input type="text" id="intrusiveDays" placeholder="e.g., Weekends, Tue/Thu nights">
+                </div>
+              </div>
+            </div>
+
+            <div id="authGateNotice" class="callout warning" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span>Authorized-only actions are hidden because <strong>Authorized User</strong> is not set to <strong>Yes</strong> on Slide 1.</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="bypassAuthBtn">Bypass &amp; Show Actions</button>
+            </div>
+            <div id="authBypassBanner" class="callout hidden" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span><strong>Override Active:</strong> Authorized-only actions are shown for documentation.</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearBypassBtn">Re-lock</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="field full hidden" id="dispatchWrap">
+                <label for="dispatchAcceptance">Dispatch Charge Acceptance <span class="hint">(Possible charges if trouble is not on network/equipment)</span></label>
+                <select id="dispatchAcceptance">
+                  <option value="">— Select —</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Declined">Declined</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+
+              <div class="field full hidden" id="callForwardingWrap">
+                <label for="callForwardingOffered">Call Forwarding Offered?</label>
+                <select id="callForwardingOffered">
+                  <option value="">— Select —</option>
+                  <option value="Yes">Yes</option>
+                  <option value="Requested">Requested</option>
+                  <option value="Enabled">Enabled</option>
+                  <option value="No">No</option>
+                  <option value="Declined">Declined</option>
+                </select>
+              </div>
+
+              <div class="field hidden" id="fwdFromWrap">
+                <label for="fwdFromNumber">Forward From Number</label>
+                <input type="tel" id="fwdFromNumber" placeholder="e.g., 5552001000" inputmode="numeric" maxlength="15">
+                <span id="fwdFromNumberError" class="field-error" role="status"></span>
+              </div>
+              <div class="field hidden" id="fwdToWrap">
+                <label for="fwdToNumber">Forward To Number</label>
+                <input type="tel" id="fwdToNumber" placeholder="e.g., 5553002000" inputmode="numeric" maxlength="15">
+                <span id="fwdToNumberError" class="field-error" role="status"></span>
+              </div>
+              <div class="field hidden" id="fwdToWrap">
+                <label for="fwdToNumber">Forward To Number</label>
+                <input type="tel" id="fwdToNumber" placeholder="(555) 300-2000">
+              </div>
+            </div>
+
+            <div class="stage-box" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="stage-tag" style="margin-bottom:0;">Call Examples</span>
+              </div>
+              <div class="field">
+                <label for="callExamplesNeeded">Call Examples Needed?</label>
+                <select id="callExamplesNeeded">
+                  <option value="">— Select —</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div id="callExamplesWrap" class="hidden" style="margin-top:10px;">
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="button" class="btn btn-primary btn-sm" id="addCallExampleBtn">+ Add Call Example</button>
+                </div>
+                <div id="callExamplesContainer"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: RESOLUTION & NEXT STEPS ==================== -->
+        <section class="slide" data-slide="4">
+          <div class="slide-header">
+            <div class="slide-header-left">
+              <span class="slide-badge">5</span>
+              <div>
+                <h2 class="slide-title">Resolution &amp; Next Steps</h2>
+                <span class="slide-sub">Review evidence-based recommendation and finalize ticket routing</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="callout success" id="recBanner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>Recommended Next Action:</strong> <span id="recActionText">Monitor / Follow-Up</span>
+                <div class="hint" id="recReasonText" style="margin-top:2px;">Based on current entries, continue monitoring or gather remaining details.</div>
+              </div>
+              <button type="button" class="btn btn-success btn-sm" id="useRecBtn">Use Recommended</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="field full">
+                <label for="newTicketNum">Ticket / Case Number <span class="hint">(generated in internal system)</span></label>
+                <input type="text" id="newTicketNum" placeholder="e.g., T1123456" maxlength="40">
+                <span id="newTicketNumError" class="field-error" role="status"></span>
+              </div>
+              <div class="field full">
+                <label for="nextAction">Next Action</label>
+                <select id="nextAction">
+                  <option value="">— Select —</option>
+                  <option value="Close - Restored">Close - Restored</option>
+                  <option value="Escalate to Tier 2">Escalate to Tier 2</option>
+                  <option value="Dispatch Field Tech">Dispatch Field Tech</option>
+                  <option value="Carrier / Last-Mile Referral">Carrier / Last-Mile Referral</option>
+                  <option value="Monitor / Follow-Up">Monitor / Follow-Up</option>
+                  <option value="Pending Customer Verification">Pending Customer Verification</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="additionalNotes">Additional Notes / Summary</label>
+                <textarea id="additionalNotes" maxlength="2000" placeholder="Extra context, escalation queue, carrier ref, or follow-up details..."></textarea>
+                <span id="additionalNotesError" class="field-error" role="status"></span>
+              </div>
+              <div class="field full">
+                <label for="nextAction">Next Action</label>
+                <select id="nextAction">
+                  <option value="">— Select —</option>
+                  <option value="Close - Restored">Close - Restored</option>
+                  <option value="Escalate to Tier 2">Escalate to Tier 2</option>
+                  <option value="Dispatch Field Tech">Dispatch Field Tech</option>
+                  <option value="Carrier / Last-Mile Referral">Carrier / Last-Mile Referral</option>
+                  <option value="Monitor / Follow-Up">Monitor / Follow-Up</option>
+                  <option value="Pending Customer Verification">Pending Customer Verification</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="additionalNotes">Additional Notes / Summary</label>
+                <textarea id="additionalNotes" placeholder="Extra context, escalation queue, carrier ref, or follow-up details..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NAVIGATION FOOTER -->
+        <div class="slide-nav">
+          <button type="button" class="btn btn-secondary" id="prevBtn" disabled="">← Previous</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- RIGHT: LIVE PREVIEW PANEL (SINGLE SET OF ACTION BUTTONS) -->
+    <aside class="preview-col">
+      <div class="preview-card">
+        <div class="preview-head">
+          <h2>Live Note Preview</h2>
+          <span style="font-size:11px;opacity:0.9;">Auto-updates</span>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-primary" id="copyWorkBtn">Copy Work Note</button>
+          <button type="button" class="btn btn-success" id="copyCustomerBtn">Copy Customer Note</button>
+          <button type="button" class="btn btn-danger-outline full" id="clearBtn">Clear Form</button>
+        </div>
+        <div class="notes-stack">
+          <div>
+            <div class="note-panel-label">
+              <span>Internal Worknote</span>
+              <span id="workLen">0 chars</span>
+            </div>
+            <textarea id="internalNote" class="note-box internal" readonly="" placeholder="Internal work note appears here..."></textarea>
+          </div>
+          <div>
+            <div class="note-panel-label">
+              <span>Customer Note</span>
+              <span id="custLen">158 chars</span>
+            </div>
+            <textarea id="customerNote" class="note-box customer" readonly="" placeholder="Customer-facing note appears here..."></textarea>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    DISCLAIMER: THIS TOOL IS UNDER DEVELOPMENT, INTENDED FOR PERSONAL USE ONLY, AND NOT FOR OFFICIAL COMPANY USE.
+  </footer>
+
+  <!-- HIDDEN-ON-LOAD CLEAR CONFIRMATION MODAL -->
+  <div id="confirmModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Clear Form?</h3>
+      <p>This will reset all entered fields, LED selections, call examples, and generated notes, returning to Slide 1.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button type="button" class="btn btn-danger-outline" id="modalConfirm">Clear Form</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
