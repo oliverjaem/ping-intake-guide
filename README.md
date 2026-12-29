@@ -16,6 +16,7 @@ A **100% offline**, zero-dependency troubleshooting intake form and live note ge
 - **One-Click Copy & Export:** Copy either note to your clipboard or click **Finish ✓** to save a `.txt` summary (`{TicketNumber}_new.txt` or `{TicketNumber}_update.txt`).
 - **Light / Dark Mode:** Toggle themes anytime from the top header bar.
 
+
 ---
 
 ## How to Use
