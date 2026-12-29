@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.I.N.G — Knowledge Base &amp; Troubleshooting Playbooks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       SEPARATE KNOWLEDGE BASE LANDING PAGE
+       ========================================================= -->
+  <section id="kbLanding" class="kb-landing" role="dialog" aria-label="P.I.N.G Knowledge Base Landing Page">
+    <div class="kb-grid-bg" aria-hidden="true"></div>
+
+    <!-- Top-Left Hamburger Dropdown Menu -->
+    <div class="kb-menu-wrap" id="kbMenuWrap">
+      <button type="button" class="kb-hamburger-btn" id="kbMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="kbDropdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="kb-dropdown hidden" id="kbDropdown" role="menu">
+        <a href="index.html" class="kb-menu-item" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Intake Form</span>
+        </a>
+        <button type="button" class="kb-menu-item" id="kbMenuFeedbackBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Feedback &amp; Request</span>
+        </button>
+        <div class="kb-menu-divider"></div>
+        <button type="button" class="kb-menu-item" id="kbMenuAboutBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>About</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="kb-landing-inner">
+      <div class="kb-wordmark">
+        <span class="prompt">&gt;</span>
+        <span>PING</span>
+        <span class="kb-tag">KB</span>
+        <span class="kb-cursor" aria-hidden="true"></span>
+      </div>
+
+      <div class="kb-landing-search-wrap" style="margin-top: 24px; margin-bottom: 0;">
+        <svg class="kb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="landingSearchInput" class="kb-landing-search" placeholder="Search playbooks..." autofocus />
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN KNOWLEDGE BASE WORKSPACE
+       ========================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" class="hdr-btn" id="kbHomeBtn" aria-label="Return to KB Landing Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>KB Home</span>
+        </button>
+        <h1>&gt; PING — Knowledge Base</h1>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="hdr-btn">Intake Form ↗</a>
+        <button type="button" class="hdr-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="kb-shell">
+    <aside class="kb-sidebar">
+      <p class="sidebar-title">Categories</p>
+      <div class="filter-list" id="filterList"></div>
+    </aside>
+
+    <section>
+      <div class="kb-toolbar">
+        <input type="search" id="kbSearch" class="kb-search-input" placeholder="Filter by keyword, alarm, command, or product..." />
+        <span class="kb-results-meta" id="resultsMeta"></span>
+      </div>
+      <div class="articles-list" id="articlesList"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    DISCLAIMER: THIS KNOWLEDGE BASE IS UNDER DEVELOPMENT, INTENDED FOR PERSONAL USE ONLY, AND NOT FOR OFFICIAL COMPANY USE.
+  </footer>
+
+  <!-- FEEDBACK & REQUEST MODAL -->
+  <div id="kbFeedbackModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Feedback &amp; Feature Request</h3>
+      <p>Since this is a testing environment, share any bugs, playbook requests, or ideas below.</p>
+      <div class="modal-field">
+        <label for="kbFbType">Type</label>
+        <select id="kbFbType">
+          <option value="Bug Report">Bug Report</option>
+          <option value="Playbook Request">Playbook Request</option>
+          <option value="Feature Request">Feature Request</option>
+          <option value="General Feedback">General Feedback</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label for="kbFbMessage">Details</label>
+        <textarea id="kbFbMessage" rows="4" placeholder="Describe the issue or playbook you would like added..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal" id="kbFbCancelBtn">Close</button>
+        <button type="button" class="btn-modal primary" id="kbFbCopyBtn">Copy Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div id="kbAboutModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>About &gt; PING KB</h3>
+      <p style="margin-bottom:10px;"><strong>Probing Intake &amp; Network Guide — Knowledge Base</strong> — A 100% offline troubleshooting playbook and CLI reference companion for NOC, telco, and service assurance workflows.</p>
+      <p style="font-size:12px;"><strong>Environment:</strong> Testing / Personal Use Only<br><strong>Disclaimer:</strong> This tool is under active development and is not for official company use.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal primary" id="kbAboutCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="kb.js"></script>
+</body>
+</html>
