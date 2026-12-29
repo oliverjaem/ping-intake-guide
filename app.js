@@ -1594,5 +1594,44 @@
 
         enterNewBtn.addEventListener("click", () => enterWithMode("new"));
         enterExistingBtn.addEventListener("click", () => enterWithMode("existing"));
+
+        // Hamburger dropdown menu logic
+        const menuBtn = $("splashMenuBtn");
+        const dropdown = $("splashDropdown");
+        const menuWrap = $("splashMenuWrap");
+        const closeMenu = () => {
+          dropdown.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        };
+
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = dropdown.classList.toggle("hidden") === false;
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (menuWrap && !menuWrap.contains(e.target)) closeMenu();
+        });
+
+        $("menuFeedbackBtn").addEventListener("click", () => {
+          closeMenu();
+          $("feedbackModal").classList.remove("hidden");
+        });
+        $("fbCancelBtn").addEventListener("click", () => $("feedbackModal").classList.add("hidden"));
+        $("fbCopyBtn").addEventListener("click", () => {
+          const msg = $("fbMessage").value.trim();
+          if (!msg) return toast("Please enter some feedback first.");
+          const text = `[P.I.N.G ${$("fbType").value}]\n${msg}`;
+          copyText(text, "Feedback copied to clipboard.");
+          $("fbMessage").value = "";
+          $("feedbackModal").classList.add("hidden");
+        });
+
+        $("menuAboutBtn").addEventListener("click", () => {
+          closeMenu();
+          $("aboutModal").classList.remove("hidden");
+        });
+        $("aboutCloseBtn").addEventListener("click", () => $("aboutModal").classList.add("hidden"));
       })();
     })();
