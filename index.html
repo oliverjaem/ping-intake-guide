@@ -5,9 +5,45 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- TELCO PING SPLASH / LANDING PAGE -->
+    <!-- TELCO PING SPLASH / LANDING PAGE -->
   <div id="pingSplash" class="ping-splash" role="dialog" aria-label="P.I.N.G Welcome Screen">
     <div class="ping-grid-overlay" aria-hidden="true"></div>
+
+    <!-- Top-Left Hamburger Dropdown Menu -->
+    <div class="splash-menu-wrap" id="splashMenuWrap">
+      <button type="button" class="splash-hamburger-btn" id="splashMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="splashDropdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="splash-dropdown hidden" id="splashDropdown" role="menu">
+        <a href="PING_KB.html" class="splash-menu-item" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Knowledge Base</span>
+        </a>
+        <button type="button" class="splash-menu-item" id="menuFeedbackBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Feedback &amp; Request</span>
+        </button>
+        <div class="splash-menu-divider"></div>
+        <button type="button" class="splash-menu-item" id="menuAboutBtn" role="menuitem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>About</span>
+        </button>
+      </div>
+    </div>
+
     <div class="ping-hero-logo">
       <svg viewBox="0 0 148 48" class="ping-trace-svg" aria-label="P.I.N.G 4-Dot Ping Logo">
         <line x1="18" y1="24" x2="122" y2="24" stroke="rgba(251,146,60,0.45)" stroke-width="1.5" class="trace-line"></line>
@@ -201,56 +237,6 @@
                       <label for="existingStatus">Current Status / Update Provided</label>
                       <textarea id="existingStatus" rows="3" maxlength="1500" placeholder="e.g., Waiting on carrier RFO, tech en route, monitoring circuit..."></textarea>
                       <span id="existingStatusError" class="field-error" role="status"></span>
-                    </div>
-                    <div class="field">
-                      <label for="existingVendorRef">Carrier / Vendor Ref # <span class="hint">(optional)</span></label>
-                      <input type="text" id="existingVendorRef" placeholder="e.g., Carrier ticket #">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Existing Slide 2: Tests & Call Examples -->
-              <div class="ex-slide hidden" data-ex-slide="1">
-                <div class="stage-box">
-                  <span class="stage-tag">Tests &amp; Call Samples</span>
-                  <div class="grid-2">
-                    <div class="field full">
-                      <label for="existingIssueType">Issue Type <span class="hint">(optional)</span></label>
-                      <select id="existingIssueType">
-                        <option value="">— Select —</option>
-                        <option value="Voice">Voice</option>
-                        <option value="Data">Data</option>
-                        <option value="Internet">Internet</option>
-                        <option value="Voice / Data">Voice / Data</option>
-                        <option value="DNS / Email">DNS / Email</option>
-                        <option value="Legacy (DS1/DS3)">Legacy (DS1/DS3)</option>
-                        <option value="Managed Services">Managed Services</option>
-                      </select>
-                    </div>
-                    <div class="field full">
-                      <label for="existingTestNotes">Test Output / Findings <span class="hint">(optional)</span></label>
-                      <textarea id="existingTestNotes" rows="3" placeholder="e.g., Ping 0% loss, ARP resolved, Traceroute stops at hop 4, Gi0/1 up/down with CRC errors..."></textarea>
-                    </div>
-                    <div class="field full">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                        <label style="margin:0;">New Call Examples <span class="hint">(Bad / Good sample)</span></label>
-                        <button type="button" class="btn btn-primary btn-sm" id="addExCallBtn">+ Add Call Example</button>
-                      </div>
-                      <div id="exCallExamplesContainer"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Existing Slide 3: Status & Next Steps -->
-              <div class="ex-slide hidden" data-ex-slide="2">
-                <div class="stage-box">
-                  <span class="stage-tag">Status &amp; Next Steps</span>
-                  <div class="grid-2">
-                    <div class="field full">
-                      <label for="existingStatus">Current Status / Update Provided</label>
-                      <textarea id="existingStatus" rows="3" placeholder="e.g., Waiting on carrier RFO, tech en route, monitoring circuit..."></textarea>
                     </div>
                     <div class="field full">
                       <label for="existingNextAction">Next Action</label>
@@ -535,31 +521,6 @@
                   <input type="text" id="intrusiveDays" placeholder="e.g., Weekends, Tue/Thu nights" maxlength="120">
                   <span id="intrusiveDaysError" class="field-error" role="status"></span>
                 </div>
-                <div class="field hidden" id="localContactPhoneWrap">
-                  <label for="localContactPhone">Local Contact Number</label>
-                  <input type="tel" id="localContactPhone" placeholder="(555) 123-4567">
-                </div>
-                <div class="field full">
-                  <label for="accessHoursDates">Access Hours &amp; Dates Available</label>
-                  <input type="text" id="accessHoursDates" placeholder="e.g., Mon–Fri 8:00 AM – 5:00 PM EST, available Dec 28–30">
-                </div>
-                <div class="field full">
-                  <label for="intrusiveAuth">Is intrusive testing authorized?</label>
-                  <select id="intrusiveAuth">
-                    <option value="">— Select —</option>
-                    <option value="Yes">Yes</option>
-                    <option value="No">No</option>
-                    <option value="Pending">Pending</option>
-                  </select>
-                </div>
-                <div class="field hidden" id="intrusiveTimeWrap">
-                  <label for="intrusiveTime">Time for Intrusive Test</label>
-                  <input type="text" id="intrusiveTime" placeholder="e.g., 10:00 PM – 2:00 AM EST">
-                </div>
-                <div class="field hidden" id="intrusiveDaysWrap">
-                  <label for="intrusiveDays">Days for Intrusive Test</label>
-                  <input type="text" id="intrusiveDays" placeholder="e.g., Weekends, Tue/Thu nights">
-                </div>
               </div>
             </div>
 
@@ -604,10 +565,6 @@
                 <label for="fwdToNumber">Forward To Number</label>
                 <input type="tel" id="fwdToNumber" placeholder="e.g., 5553002000" inputmode="numeric" maxlength="15">
                 <span id="fwdToNumberError" class="field-error" role="status"></span>
-              </div>
-              <div class="field hidden" id="fwdToWrap">
-                <label for="fwdToNumber">Forward To Number</label>
-                <input type="tel" id="fwdToNumber" placeholder="(555) 300-2000">
               </div>
             </div>
 
@@ -732,6 +689,43 @@
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
         <button type="button" class="btn btn-danger-outline" id="modalConfirm">Clear Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK & REQUEST MODAL -->
+  <div id="feedbackModal" class="modal-bg hidden" role="dialog" aria-modal="true" style="z-index:250;">
+    <div class="modal-box" style="max-width:460px;">
+      <h3>Feedback &amp; Feature Request</h3>
+      <p>Since this is a testing environment, share any bugs, ideas, or playbook requests below.</p>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="fbType">Type</label>
+        <select id="fbType">
+          <option value="Bug Report">Bug Report</option>
+          <option value="Feature Request">Feature Request</option>
+          <option value="Knowledge Base Request">Knowledge Base Request</option>
+          <option value="General Feedback">General Feedback</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="fbMessage">Details</label>
+        <textarea id="fbMessage" rows="4" placeholder="Describe the issue or what you would like added..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="fbCancelBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="fbCopyBtn">Copy Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div id="aboutModal" class="modal-bg hidden" role="dialog" aria-modal="true" style="z-index:250;">
+    <div class="modal-box" style="max-width:440px;">
+      <h3>About &gt; PING</h3>
+      <p style="margin-bottom:10px;"><strong>Probing Intake &amp; Network Guide</strong> — A 100% offline troubleshooting intake wizard and live note generator designed for NOC, telco, and service assurance workflows.</p>
+      <p style="font-size:12px;margin-bottom:14px;"><strong>Environment:</strong> Testing / Personal Use Only<br><strong>Disclaimer:</strong> This tool is under active development and is not for official company use.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="aboutCloseBtn">Close</button>
       </div>
     </div>
   </div>
